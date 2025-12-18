@@ -1,4 +1,15 @@
-stat<-readRDS("stu_qqq.rds")
+library(aws.s3)
+BUCKET <- "timothep"
+FILE_KEY_S3 <- "Projet_Stat_1A_ENSAI/stu_qqq.rds"
+
+stat <-
+  aws.s3::s3read_using(
+    FUN = readRDS,
+    # Mettre les options de FUN ici
+    object = FILE_KEY_S3,
+    bucket = BUCKET,
+    opts = list("region" = "")
+  )
 
 summary(stat)
 
