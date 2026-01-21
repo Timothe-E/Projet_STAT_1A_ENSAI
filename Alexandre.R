@@ -1,8 +1,12 @@
 'Analyse note d_étape'
 rm(list=ls())
+install.packages("FactoMineR")
+install.packages("factoextra")
 library(tidyverse)
 library(dplyr)
 library(aws.s3)
+library(FactoMineR)
+library(factoextra)
 BUCKET <- "ayu"
 FILE_KEY_1 <- "Projet_Stat_1A_ENSAI/stu_qqq.rds"
 FILE_KEY_2 <- "Projet_Stat_1A_ENSAI/Base_France_BienEtre.rds"
@@ -55,3 +59,38 @@ Base <- aws.s3::s3read_using(
 ) # Base de donnée sur les pays de l'OCDE
 
 #View(Base)
+
+X_vars <- Base[, c("Satisfaction_Vie",      # qualitative
+                 "Sentiment_Appartenance",# quantitative
+                 "Anxiete_Maths",         # quantitative
+                 "Exposition_Harcelement")] # quantitative (0/1)
+
+# Supprimer les lignes avec NA si nécessaire
+X_vars <- na.omit(X_vars)
+
+# Convertir la variable qualitative en facteur
+X_vars$Satisfaction_Vie <- factor(X_vars$Satisfaction_Vie)
+
+# S'assurer que Exposition_Harcelement est quantitative
+X_vars$Exposition_Harcelement <- as.numeric(X_vars$Exposition_Harcelement)
+
+afm <- MFA(
+  X_vars,
+  group = c(1,3),               # 1 variable qualitative, 3 quantitatives
+  type = c("n","s"),            # n = nominal (qualitative), s = scale (quantitative)
+  name.group = c("Qualitative","Quantitatives"),
+  graph = TRUE                  # générer le graphique
+)
+
+fviz_mfa_var(afm, choice = "group", repel = TRUE)
+
+fviz_mfa_ind(afm, habillage = X_vars$Satisfaction_Vie, # colorer selon Satisfaction de vie
+             repel = TRUE)
+
+scores <- afm$ind$coord  # coordonnées sur les axes factoriels
+
+# Ajouter au data frame original
+df_afm <- cbind(df, scores)
+
+# Exemple de régression avec Score_Maths
+lm(Score_Maths ~ Dim.1 + Dim.2 + Sexe + ESCS, data = df_afm)
