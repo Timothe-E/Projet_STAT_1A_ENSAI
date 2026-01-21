@@ -1,13 +1,47 @@
 'Analyse note d_étape'
-
+rm(list=ls())
+library(tidyverse)
+library(dplyr)
 library(aws.s3)
 BUCKET <- "kilianc"
 FILE_KEY_1 <- "Projet_Stat_1A_ENSAI/stu_qqq.rds"
 FILE_KEY_2 <- "Projet_Stat_1A_ENSAI/Base_France_BienEtre.rds"
 
-df_projet <- aws.s3::s3read_using(
+pisa <- aws.s3::s3read_using(
   FUN = readRDS,
-  object = FILE_KEY_2,
+  object = FILE_KEY_1,
   bucket = BUCKET,
   opts = list("region" = "")
 )
+
+df_projet <- pisa %>% 
+  select(
+    # --- Identifiant ---
+    ID_Eleve = CNTSTUID,    # Pour identifier chaque ligne si besoin
+    
+    # --- Performance (Y) ---
+    Score_Maths = PV1MATH,  # La performance (Note : PISA 2022 est focus Maths)
+    
+    # --- Bien-être (X) ---
+    # La question "Satisfaction de vie" (échelle 0-10)
+    Satisfaction_Vie = ST016Q01NA, 
+    
+    # L'index de sentiment d'appartenance à l'école (calculé par l'OCDE)
+    Sentiment_Appartenance = BELONG, 
+    
+    # L'index d'Anxiété liée aux mathématiques (Spécifique 2022)
+    Anxiete_Maths = ANXMAT,
+    
+    # --- NOUVELLE VARIABLE AJOUTÉE ---
+    Exposition_Harcelement = BULLIED,
+    
+    # --- Variables de Contrôle (Z) ---
+    Sexe = ST004D01T,       # 1 = Fille, 2 = Garçon (à vérifier avec le label)
+    Statut_Social = ESCS    # Niveau socio-économique (Indispensable)
+  ) %>%
+  # Conversion du Sexe en "Facteur" (catégorie) pour qu'il soit propre sur les graphes
+  mutate(Sexe = factor(Sexe, labels = c("Fille", "Garçon"))) 
+
+rm(pisa)
+# 2. Sauvegarde immédiate pour ne plus recharger le gros fichier de 600 Mo
+saveRDS(df_projet, "Base_OCDE.rds")
