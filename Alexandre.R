@@ -3,9 +3,10 @@ rm(list=ls())
 library(tidyverse)
 library(dplyr)
 library(aws.s3)
-BUCKET <- "kilianc"
+BUCKET <- "ayu"
 FILE_KEY_1 <- "Projet_Stat_1A_ENSAI/stu_qqq.rds"
 FILE_KEY_2 <- "Projet_Stat_1A_ENSAI/Base_France_BienEtre.rds"
+FILE_KEY_3 <- "Projet_Stat_1A_ENSAI/Base_OCDE.rds"
 
 pisa <- aws.s3::s3read_using(
   FUN = readRDS,
@@ -45,3 +46,12 @@ df_projet <- pisa %>%
 rm(pisa)
 # 2. Sauvegarde immédiate pour ne plus recharger le gros fichier de 600 Mo
 saveRDS(df_projet, "Base_OCDE.rds")
+
+Base <- aws.s3::s3read_using(
+  FUN = readRDS,
+  object = FILE_KEY_3,
+  bucket = BUCKET,
+  opts = list("region" = "")
+) # Base de donnée sur les pays de l'OCDE
+
+#View(Base)
