@@ -12,6 +12,8 @@ library(dplyr)
 library(corrplot)
 library(FactoMineR)
 
+rm(list=ls())
+
 
 df_projet <- aws.s3::s3read_using(
   FUN = readRDS,
