@@ -32,7 +32,6 @@ mat_corr <- cor(df_projet[, vars_etude], use = "complete.obs")
 rownames(mat_corr) <- c("Maths", "Satisfaction", "Appartenance", "Anxiété", "Harcèlement", "Social (ESCS)")
 colnames(mat_corr) <- c("Maths", "Satisfaction", "Appartenance", "Anxiété", "Harcèlement", "Social (ESCS)")
 
-# 3. Affichage optimisé
 corrplot(mat_corr, 
          method = "color", 
          type = "upper",          # On garde juste le triangle du haut
@@ -90,7 +89,7 @@ ggplot(df_projet, aes(x = as.factor(Satisfaction_Vie), y = Score_Maths)) +
        y = "Score en Mathématiques") +
   theme_minimal()
 
-%# Anxiété
+# Anxiété
 
 df_projet_anx <- df_projet %>%
   mutate(Niveau_Anxiete = ntile(Anxiete_Maths, 3)) %>%
@@ -105,5 +104,5 @@ ggplot(df_projet_anx, aes(x = Label_Anxiete, y = Score_Maths, fill = Label_Anxie
   theme_light() +
   guides(fill = "none")
 
-# Calcul des moyennes pour ton texte
+# Calcul des moyennes 
 aggregate(Score_Maths ~ Label_Anxiete, data = df_projet_anx, mean)
