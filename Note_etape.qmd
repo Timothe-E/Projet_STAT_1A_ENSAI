@@ -1,43 +1,334 @@
 ---
-title: "Note d'étape" 
-# description: ""  # Description ou objectif du document
+title: ""
 format:
   pdf:
-    documentclass: article
-    # mainfont: "Times New Roman"
-    # number-sections: true # Numéroter les sections du document
-    # number-depth: 3
-    # toc: true     Ajout un sommaire
-    # toc-depth: 3   Profondeur de numérotation/TOC
+    documentclass: report
+    mainfont: "TeX Gyre Termes"
     header-includes: |
-      \usepackage[bottom]{footmisc}
-    text: |
-      \usepackage[dvipsnames]{xcolor}
-      \usepackage{booktabs}
-      \usepackage{hyperref}
       \usepackage{enumitem}
+      \setlist[itemize]{label=$\bullet$}  % Puce ronde classique
 lang: fr
-# from: markdown+emoji  # Format d'entrée pour le document (markdown avec support des emojis)
-fontsize: 10pt
+fontsize: 11pt
 papersize: a4
 geometry: top=1.5cm, bottom=1.5cm, left=2.5cm, right=2.5cm
-# bibliography: references.bib
 link-citations: true 
 nocite: "@*"
 ---
 
-### **Test**
+<!--Cette première partie ci-dessus entre deux « --- » s’appelle un « YAML header » (nom en anglais aussi utilisé en français) ou un « en-tête YAML ».-->
 
-```{r, results="hide", message = FALSE, warning = FALSE, error=TRUE}
-# Chargement des packages nécessaires
+<!--« lang: fr » à remplacer par « lang: en » si rapport rédigé en anglais. Définir la langue du document est utile pour la typographie (par exemple les espaces autour de la ponctuation ne sont pas les mêmes dans les deux langues), la langue de la table des matières, des dates, le cadre linguistique du PDF généré, etc.-->
 
-library(dplyr)
-library(ggplot2)
-library(lubridate)
+<!--« mainfont » définit la police utilisée et « fontsize » la taille de cette police.-->
+
+```{=html}
+<!--« header-includes: |
+      \usepackage[bottom]{footmisc} » permet aux notes de bas de page d’être réellement en bas de page et non juste après la dernière ligne de texte (ce qui peut amener à des notes en milieu de page si le texte s’arrête à ce niveau).-->
 ```
 
----
+```{=html}
+<!--« text: |
+      \usepackage[dvipsnames]{xcolor} » permet de mettre des portions de texte en couleur.-->
+```
 
-\newpage
+```{=html}
+<!--« text: |
+      \usepackage{booktabs} » permet d’utiliser le langage LaTeX pour améliorer la présentation des tableaux. -->
+```
 
-## Test
+<!--« geometry » définit les marges de chaque taille du rapport. « top », en haut ; « bottom », en bas ; « left », à gauche ; « right », à droite.-->
+
+```{=html}
+<!--« bibliography: references.bib
+citation: true
+link-citations: true 
+nocite: "@*" » est utile pour faire une liste bibliographique, pour plus d’explications, voir la section dédiée.-->
+```
+
+<!--La présentation de la page de titre est codée ci-dessous en LaTeX qui est un langage supporté par les documents Quarto sur RStudio ; sauf à vouloir innover la présentation, vous n’avez pas à apprendre le langage LaTeX à cette fin. Toutefois, selon la nature du projet, vous aurez peut-être à étudier davantage LaTeX pour rédiger des formules mathématiques ou pour améliorer la présentation de vos tableaux. Page officielle de ce langage de programmation : https://www.latex-project.org/ (en anglais). De nombreux autres sites également en français enseignent l’utilisation de LaTeX, dans son ensemble ou pour un usage particulier de ce langage.-->
+
+\begin{titlepage}
+\centering
+
+\includegraphics[width=0.6\textwidth]{Logo_ENSAI.png}\\
+\vspace{1.0cm}
+
+{\LARGE\textsc{Rapport de tel projet}}\\
+\vspace{0.5cm}
+{\large Élèves 1A}
+
+\vspace{2.5cm}
+
+\rule{\textwidth}{0.5mm}\\
+\vspace{0.8cm}
+{\huge\bfseries Titre choisi pour mon rapport en Quarto}\\
+\vspace{0.8cm}
+\rule{\textwidth}{0.5mm}\\
+
+\vspace{2.5cm}
+
+\begin{flushleft}
+\emph{Étudiant·e·s :}\\
+NOM //
+\end{flushleft}
+
+\begin{flushright}
+\emph{Responsable :}\\
+T\\
+\vspace{1.0cm}
+\emph{Encadrant(e) :}\\
+Jiminy Cricket\\
+\end{flushright}
+
+\vfill 
+\begin{center}
+École nationale de la statistique et de l’analyse de l’information\\
+2025--2026
+\end{center}
+\end{titlepage}
+
+<!--« vspace » définit la taille verticale d’un espace à laisser vide.-->
+
+<!--« flushleft », « flushright » et « center » : alignements à gauche, à droite et centré.-->
+
+<!--« \emph » met du texte en italique dans un texte en romain et vice versa.-->
+
+<!--« vfill » renvoie le texte codé par la suite (ici jusqu’à « \end{titlepage} » en bas de la page.-->
+
+<!--Dans « 2025--2026 », les deux traits d’union permettent de faire un tiret long. « 2025--2026 » pourra être remplacé par une date.-->
+
+\tableofcontents
+
+# Objectif de ce document
+
+Ce document sert de modèle pour les rapports de projets de première année à l’Ensai avec quelques recommandations et consignes de base pour la forme. Ce modèle ne traite pas du fond et, en aucun cas, ce document ne se substitue aux consignes données par chaque responsable de projet qui seront toujours prépondérantes par rapport aux éléments figurant ici.
+
+Une fois ce document vidé par les étudiants de son contenu explicatif, il en restera le « squelette » qui pourra servir comme architecture de départ à la rédaction de tout rapport.
+
+Le contenu explicatif est dans le PDF mais aussi dans les commentaires figurant directement dans le document Quarto sur RStudio. De manière générale, on peut mettre des commentaires dans ce type de document de deux façons différentes selon l’endroit :
+
+-   si dans une portion de code R, derrière un croisillon (« `#` »)[^1] et une espace[^2] ;
+
+[^1]: Parfois appelé par erreur dièse mais le dièse a le symbole suivant « ♯ » différent de « \# » ; parfois appelé aussi *hashtag* en français mais *hash* est un des noms du symbole en anglais et le *hashtag* désigne en anglais un mot-clef c’est-à-dire un mot collé tout de suite après un croisillon et servant de mot référence.
+
+[^2]: En typographie, le mot « espace » est féminin.
+
+<!-- -->
+
+-   si dans le texte hors portion R, entre « `<!--` » et « `-->` ».
+
+# Précisions sur la table des matières
+
+Pour afficher la page deux rangs avant celle-ci, il faut saisir la ligne « `\tableofcontents` » à l’endroit souhaité. Par défaut, la page est appelée « Table des matières », si on veut la renommer « Sommaire », on fait précéder la ligne précédente par la ligne « `\renewcommand{\contentsname}{Sommaire}` ».
+
+→ Quelle différence entre un sommaire et une table des matières ?
+
+Généralement, un sommaire est plus ou moins détaillé (parfois juste avec les grandes parties et sans numéro de page) et toujours en début de document quand une table des matières, plus souvent en fin de document, rentre dans les détails de chaque section toujours liée à la page où elle débute. Dans les faits, les deux termes sont souvent employés l’un pour l’autre, surtout quand c’est détaillé (ce qui est plus habituel d’une table des matières) tout en étant à la fois en début de document (ce qui est plus habituel d’un sommaire). Étant ce qui est attendu ici, le nom de cette page sera à la convenance personnelle des rédacteurs du rapport.
+
+Dans le PDF généré en ligne, les titres sont cliquables et renvoient aux sections concernées plus bas dans le document.
+
+Attention : contrairement aux logiciels de traitement de texte les plus couramment utilisés (comme Microsoft Word ou Libre Office Writer), la page de titre n’est pas prise en compte pour la numérotation des pages (un peu comme s’il s’agissait de la couverture d’un livre). Pour ça, pour ceux qui connaissent, c’est pareil que pour un document tapé avec LaTeX sur Overleaf. La page 1 est la première page après la page de titre soit ici celle de la table des matières.
+
+# Introduction
+
+Écrire ici l’introduction du rapport.
+
+# \# Titre de premier niveau
+
+## \## Titre de deuxième niveau
+
+Un titre de premier niveau est introduit dans le langage Quarto par 1 croisillon (« \# »), un titre de deuxième niveau par 2 croisillons (« \## »), de troisième niveau par 3 croisillons (« \### »), etc.
+
+Attention, seuls les titres des trois premiers niveaux paraissent dans la table des matières ; pas les titres de quatrième niveau ou au-delà.
+
+Il faut une espace entre les croisillons et le titre choisi de la section.
+
+## \## Autre titre de deuxième niveau
+
+Tulaliloo ti amo, chika banana ! Minion power, kaboom finale !
+
+### \### Exemple
+
+Bee-do bee-do ! Fire in the pancako ! To the rescue-o, pronto-pronto !
+
+#### \#### Exemple dans l’exemple
+
+Bananaaaa… oh no, le banana kaput ! Omelette du fromage… plan B.
+
+#### \#### Autre exemple
+
+Papoy boom-boom! Hahaha, tutu balala ! Bello ! Me want banana gelato subito !
+
+### \### Dernier exemple
+
+Tank yu veddy mucho, boss man ! Me zip-zap finisho la missiono !
+
+# Utilité de Quarto et utilisation
+
+Un document Quarto sur RStudio permet de mêler du texte et du code R exécutable pour tout regrouper dans un seul document finalisé, comme ici un rapport en format PDF. Pour en savoir plus sur Quarto : [site officiel de Quarto](https://quarto.org)[^3] (en anglais).
+
+[^3]: Pour faire un lien cliquable vers une page externe, voir dans [la section sur les liens externes](#lienexterne).
+
+L’avantage par rapport aux autres logiciels de traitement de texte est que cela permet d’intégrer du code directement dans le document et d’afficher les résultats (graphiques, tableaux, etc.) automatiquement. Cela favorise une reproductibilité scientifique : on peut voir et exécuter le code à l’origine des résultats.
+
+Les résultats sont ainsi générés dynamiquement à partir des données. Si les données changent, il suffit de recompiler le document : tout se met à jour automatiquement (textes, graphiques, analyses…). Cela évite les erreurs de copier-coller ou les résultats obsolètes.
+
+## Mix entre texte et code intégré {#mix}
+
+Lorsqu’on clique sur le bouton **Render** de RStudio (ou combinaisons des touches Ctrl+Maj+K), un PDF est généré incluant à la fois le texte et le code intégré. On peut intégrer du code comme suit en l’encadrant entre une première ligne « ```` ```{r} ```` » et une dernière « ```` ``` ```` » (« `` ` `` » est le symbole accent grave, appelé aussi *backtick* ou *backquote* depuis ses noms en anglais).
+
+```{r}
+1 + 1
+```
+
+Ces sections de code intégré au texte et exécutable sont appelées des *chunks*. Quand on clique sur le bouton **+c** de RStudio (ou Ctrl+Maj+I), un *chunk* est automatiquement rajouté après l’emplacement du curseur.
+
+On peut aussi ajouter des options au code exécutable comme ceci (derrière « `#|` », c’est-à-dire un croisillon et une barre verticale) :
+
+```{r}
+#| echo: false
+2 * 2
+```
+
+L’option « `echo: false` » désactive l’impression du code (seul le résultat final est affiché).
+
+On peut arriver au même résultat avec la première ligne « ```` ```{r} ```` » remplacée par « ```` ```{r, echo=FALSE} ```` ». Pas besoin alors de ligne avec l’option.
+
+On peut également faire l’inverse, masquer le résultat et afficher le code en remplaçant la première ligne « ```` ```{r} ```` » par « ```` ```{r, results="hide"} ```` ».\
+Ou tout masquer en remplaçant la première ligne « ```` ```{r} ```` » par « ```` ```{r, include=FALSE} ```` ». Dans les deux derniers cas, les éléments du *chunk* sont bien exécutés comme dans les *chunks* précédents où les résultats sont affichés.
+
+Exemple avec seulement le résultat :
+
+```{r, echo=FALSE}
+10 - 3
+```
+
+Exemple avec seulement le code :
+
+```{r, results="hide"}
+3 - 5
+```
+
+Exemple où tout est masqué :
+
+```{r, include=FALSE}
+memoire<-sqrt(2)^6
+```
+
+L’intérêt de cacher tout un *chunk* et son résultat est de gagner de la place en n’affichant pas ce qui a peu de pertinence mais comme le code est tout de même exécuté, on peut faire appel aux résultats mémorisés dans ces *chunks* ultérieurement, soit dans d’autres *chunks* (comme immédiatement ci-dessous) soit dans le texte comme on le verra dans [une section suivante](#appelaunresultatr).
+
+```{r}
+memoire / 8
+```
+
+### Un autre exemple avec mix entre texte et code intégré
+
+L’exemple suivant est tiré du deuxième T.P. de « statistique avec R » du cours de 1A de 2024-2025.
+
+On charge des packages (`dplyr` et `ggplot2`).
+
+```{r, include=FALSE}
+library(dplyr)
+library(ggplot2)
+```
+
+Il est fréquent que les packages contiennent des bases de données. On va appeler la liste des tables disponibles dans le package « dplyr » en lançant la commande suivante :
+
+```{r}
+data(package="dplyr")
+```
+
+Puis on va travailler sur la table « starwars ». Pour cela on charge la table avec l’instruction suivante :
+
+```{r}
+data("starwars")
+```
+
+Cette table comporte notamment des informations sur les personnages de la série de films *Star Wars*. On veut maintenant étudier la relation entre le poids (« mass ») et la taille (« height ») de ces personnages. On commence par enlever de la table tous les personnages avec au moins une valeur manquante pour ces deux variables :
+
+```{r}
+starwars<-starwars %>% 
+  filter(is.na(height)==FALSE,
+         is.na(mass)==FALSE)
+```
+
+On représente la variable « mass » (ordonnées) en fonction de la variable « height » (abscisses) sous forme d’un nuage de points :
+
+```{r fig-nuage}
+ggplot(data=starwars,
+       aes(x = height, y= mass ))+
+  geom_point()
+```
+
+On retire l’observation qui semble aberrante (au vu du graphique précédent) puis on refait le nuage de points entre « mass » et « height » :
+
+```{r fig-nuage2}
+ggplot(data=starwars %>% 
+         filter(mass!=max(mass)),
+       aes(x = height, y= mass ))+
+  geom_point()
+```
+
+On peut voir [dans les annexes](#starwars) à quoi ressemble le contenu de la table à ce stade de l’exercice.
+
+\pagebreak
+
+<!--« \pagebreak » force un saut de page. Même sans « \pagebreak », le saut de page est automatique sur le PDF généré par le document Quarto avant chaque titre de premier niveau.-->
+
+### Un dernier exemple avec mix entre texte et code intégré {#appelaunresultatr}
+
+Autre exemple où on « plante » la graine numéro *n* de générateur de nombres aléatoires. La graine (« seed » en anglais) permet d’obtenir une reproductibilité des résultats quand l’on fait appel à un processus aléatoire. Pour cela, il faut appeler à chaque fois la même graine (c’est-à-dire le même numéro de graine).
+
+Ci-dessous, on demande pour la graine numéro *n* :\
+-- 31 nombres aléatoires selon la loi normale centrée réduite ;\
+-- 31 nombres aléatoires entre 0 et 1 selon la loi uniforme ;\
+-- 31 nombres entiers aléatoires tirés entre 1 et 10 inclus (avec remise).
+
+```{r}
+n <- 102
+set.seed(n)
+x_loinormale <- rnorm(31, mean = 0, sd = 1)
+x_loiuniforme <- runif(31, min = 0, max = 1)
+x_tirage <- sample(1:10, 31, replace=TRUE)
+```
+
+La moyenne (arrondie à 2 chiffres après la virgule) des 31 valeurs générées par la loi normale est : **`r round(mean(x_loinormale), 2)`**.
+
+Celle (*idem*) de la loi uniforme est : **`r round(mean(x_loiuniforme), 2)`**.
+
+Celle (*idem*) du tirage des nombres entre 1 et 10 est : **`r round(mean(x_tirage), 2)`**.
+
+Si on choisit de relancer tous les calculs avec une autre graine, grâce à Quarto, pas besoin de tout retaper, on change la valeur de *n* dans le *chunk* et on recompile le document. On peut ainsi remplacer le numéro de départ par 288, 12045, 52, etc.
+
+Pour avoir, en dehors d’un *chunk*, une phrase reprenant un résultat issu de code dans R, on écrit, entre deux accents graves (un au début et un à la fin), « `r` » (pour dire que l’on veut ce code dans le langage R) suivi d’une espace et enfin du code R.\
+Pour le dernier résultat : « `` ` `` `r` `mean(x_tirage)` `` ` `` »\
+ou « `` ` `` `r` `round(mean(x_tirage), 2)` `` ` `` » si arrondi à deux chiffres après la « virgule[^4] ».
+
+[^4]: à propos de virgule, ici R utilise la typographie anglaise pour les nombres et c’est le point qui est utilisé comme séparateur entre partie entière et partie décimale. Pour le remplacer par une virgule comme en français, cf. la [section sur les conventions typographiques](#virgule).
+
+\pagebreak
+
+## Quelques conventions propres à Quarto pour la typographie
+
+### Affichage de caractères spéciaux
+
+Points typographiques : pour que le symbole accent grave ne soit pas compris par Quarto comme du code dans du texte, on doit l’entourer de chaque côté par deux accents graves (cf. le code de la section précédente : si on est actuellement dans le mode **Visual**, pour regarder ce code, cliquer sur le bouton **Source** de RStudio ou Ctrl+Maj+F4).
+
+Si la portion que l’on souhaite afficher comporte trois accents graves (comme pour le début ou la fin d’un *chunk*), on doit entourer cette portion avec quatre accents graves de chaque côté pour les désactiver (cf. le début de [la section « Mix entre texte et code intégré »](#mix)).
+
+Pour les autres caractères spéciaux (« \* », « \\ », « \# », « \< »… liste non exhaustive), c’est la barre oblique inversée (« \\ »), appelée aussi *backslash* ou *antislash*, qui sert à désactiver la fonction spéciale habituelle de ces caractères en Quarto en la mettant juste devant chacun d’eux.
+
+### Gras et italique
+
+Les astérisques (« \* ») servent à mettre en gras ou en italique du texte. En encadrant avec un astérisque de chaque côté, on met \**ce texte en italique*\* ; avec deux astérisques, on met \*\***ce texte en gras**\*\* ; avec trois, on le met à la fois \*\*\****en gras et en italique***\*\*\*. Pour ceux qui connaissent, cela utilise sur ce point les mêmes conventions que la plateforme Discord.
+
+### Couleur dans le texte
+
+En dehors du code propre à R, pour mettre de la couleur dans le texte, on doit au préalable mettre dans l’en-tête YAML « `text: |` » et, ligne suivante, « `\usepackage[dvipsnames]{xcolor}` ».
+
+Ensuite, le texte à colorer (en rouge ici, « red ») doit être précédé par « `\textcolor{red}{` » et suivi par « `}` ». Pour une autre couleur, on remplace « `red` » par la couleur souhaitée en anglais.
+
+Exemple : « `\textcolor{ForestGreen}{Ce texte est vert foncé.}` » pour « \textcolor{ForestGreen}{Ce texte est vert foncé.} »
+
+On peut choisir le noir, le blanc et 74 autres couleurs. Liste complète des couleurs dans la section 4 d’[*Extending LaTeX’s color facilities: the xcolor package*](https://ctan.ceremade.dauphine.fr/macros/latex/contrib/xcolor/xcolor.pdf) (lien externe).
+
