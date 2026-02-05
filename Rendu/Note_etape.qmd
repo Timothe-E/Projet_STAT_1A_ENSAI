@@ -69,7 +69,7 @@ Nadège \textsc{Juillard} \\ \vspace{0.6cm}
 \newpage
 
 
-# \# Introduction
+# Introduction
 
 L'étude *PISA 2022* (Programme international pour le suivi des acquis des élèves) est un questionnaire proposé à de nombreux établissements à travers le monde concernant les étudiants sur divers aspects scolaires tels que le niveau \underline{scientifique, littéraire, créatif et mathématique} mais aussi sur d'autres points extérieurs comme le \underline{bien-être, les conditions de vie et l'environnement social des élèves}.
 
@@ -79,75 +79,75 @@ Cette étude permet de se rendre compte de l'évolution de l'apprentissage et de
 
 Nous nous sommes ici intéressés plus particulièrement au **lien entre le bien-être et la performance** des élèves interrogés en se concentrant initialement sur les élèves *Français*. Pour cela nous avons découpé le bien-être en plusieurs niveaux afin de mieux délimiter notre étude :
 
- +  **Niveau psychologique** : Le niveau de satisfaction dans la vie et le niveau émotionnel de l'étudiant. Donc son niveau de plaisir de vie, de confort et stabilité émotionnelle.
- + **Niveau social** : Le sentiment d'appartenance de l'individu à son milieu et s'il se sent à sa place, car le milieu social semble être l'une des premières causes de réussite ou échec pour un élève.
- + **Niveau cognitif** : Le niveau de stress et d'anxiété face au travail déterminé par le propre ressenti des élèves. En effet le stress peut se montrer positif ou négatif et avoir un impact non négligeable sur les performances d'un individu.
+ -  **Niveau psychologique** : Le niveau de satisfaction dans la vie et le niveau émotionnel de l'étudiant. Donc son niveau de plaisir de vie, de confort et stabilité émotionnelle.
+ - **Niveau social** : Le sentiment d'appartenance de l'individu à son milieu et s'il se sent à sa place, car le milieu social semble être l'une des premières causes de réussite ou échec pour un élève.
+ - **Niveau cognitif** : Le niveau de stress et d'anxiété face au travail déterminé par le propre ressenti des élèves. En effet le stress peut se montrer positif ou négatif et avoir un impact non négligeable sur les performances d'un individu.
 
 Ainsi, en nous basant sur cela, nous avons cherché différents articles permettant d'étoffer nos premières idées et qui nous serviront de base pour nos différentes analyses et études dans le futur.
 \vspace{2cm}
 
 
 
-# \# Synthèse Bibliographique
+# Synthèse Bibliographique
 \renewcommand{\refname}{} <!--%enlève le "Références"-->
 
 Le bien-être est aujourd'hui une notion extrêmement importante et beaucoup s'interrogent sur tous ses effets bénéfiques, notamment pour l'éducation. En général, on peut aisément supposer qu'une personne heureuse apprend mieux, mais différents articles scientifiques permettent d'obtenir des analyses plus poussées de ce phénomène et d'en comprendre les mécanismes.
 
-## \## La relation controversée entre bien-être et réussite
+## La relation controversée entre bien-être et réussite
 
-La corrélation entre le bien-être et la réussite ne peut se faire uniquement par différents indicateurs, ainsi certains travaux de synthèse[^1] sont particulièrement méthodiques vis-à-vis de cela :
+La corrélation entre le bien-être et la réussite ne peut se faire uniquement par différents indicateurs, ainsi certains travaux de synthèse,[^1] sont particulièrement méthodiques vis-à-vis de cela :
 
 Le lien peut être fort lorsque la réussite d'un élève est évaluée par lui-même, mais à travers les nombreuses mesures du rapport PISA cela est plus compliqué. Ainsi cette différence suggère l'existence d'un **biais de réponse** (les élèves se sentant confiants surestiment leur niveau) donc une causalité pas si directe.
 
-Donc même **une amélioration du bonheur n'augmenterait pas forcément les notes**, car d'autres paramètres pourraient rentrer en compte tel que le "climat scolaire" (relations inter-élèves et avec le personnel enseignant) ou la sécurité. Ainsi, <\u>cela serait<u> <\u>plutôt l'environnement qui aurait un impact plus conséquent sur la performance<u> plutôt que le bien-être.
+Donc même **une amélioration du bonheur n'augmenterait pas forcément les notes**, car d'autres paramètres pourraient rentrer en compte tel que le "climat scolaire" (relations inter-élèves et avec le personnel enseignant) ou la sécurité. Ainsi, [cela serait plutôt l'environnement qui aurait un impact plus conséquent sur la performance]{.underline} plutôt que le bien-être.
 
-\subsection*{Les facteurs du stress scolaire}
-
-
-A l'opposé, l'impact du stress sur la performance est indéniable et largement prouvé. De plus, une étude sur les facteurs de stress \cite{article2} explique que les tensions sociales (avec la famille, amis, proches) sont la cause de \textit{46\% des variations des performances scolaires}. La réussite ne dépend donc pas que des compétences et du bien-être mais aussi d'un équilibre psychologique.\\
-Cependant tous les individus ne ressentent pas la même chose, en effet d'après une analyse sur plus de 1100 élèves \cite{article3}, il existe deux facteurs majeurs :
-\begin{itemize}
-\item \textbf{Le facteur de niveau} : Le stress est d'autant plus présent dans les \textit{classes à "enjeux"} (3ème et Terminale) car 1/3 des élèves se déclare \textit{"fortement stressé"} par sa situation scolaire notamment par le choix d'orientation.
-\item \textbf{Le genre} : les filles annoncent régulièrement un niveau de stress et d'anxiété supérieur à celui des garçons, même si paradoxalement elles ont souvent un meilleur niveau scolairement que ces derniers. Cette différence justifie l'importance de conserver la variable de genre dans notre étude.
-\end{itemize}
-
-\subsection*{L’anxiété mathématique : Un frein cognitif}
-
-Pour l'étude, il est forcément nécessaire de se baser sur une variable \textbf{d'anxiété mathématique}. Luttenberger, Wimmer et Paechter \cite{article5} définissent ce concept comme \textit{"un sentiment durable de tension face aux chiffres"}. Ainsi ce phénomène est mental, comme un parasite qui sature la mémoire de travail. Donc face à un problème, l'individu se concentrera plus sur la gestion de sa peur et de son stress diminuant ainsi ses autres capacités mentales. Cela créera donc un \textit{cercle vicieux} diminuant la performance et augmentant l'anxiété mathématique.
-
-\subsection*{Le sentiment d'appartenance scolaire et l'impact du COVID-19}
-
-Finalement, le bien-être individuel est évidemment lié au contexte social et temporel. Une récente étude sur le harcèlement à l'école \cite{article6} montre que 79\% de l'effet négatif de ce dernier sur le bien-être passe par la diminution du sentiment d'appartenance à l'école donc le harcèlement est une notion à prendre en compte.\\
-Ce sentiment d'appartenance est extrêmement important dans notre situation car les données collectées par le questionnaire PISA 2022 suivent une situation pandémique exceptionnelle. Or, comme le souligne le rapport de l'OCDE sur ces données \cite{article4} la fermeture des écoles a impacté énormément ce sentiment d'appartenance qui a fortement diminué impactant lien social et habitude d'apprentissage.\\
-De plus, l'impact fut plus important chez les élèves issus de milieux défavorisés, disposant de moins d'accès au matériel informatique, montrant l'importance de prendre en compte le statut socio-économique (ESCS) dans l'analyse.\\
+## Les facteurs du stress scolaire
 
 
-\underline{\textbf{Conclusion de la synthèse} :}\\
+A l'opposé, l'impact du stress sur la performance est indéniable et largement prouvé. De plus, une étude sur les facteurs de stress[^2] explique que les tensions sociales (avec la famille, amis, proches) sont la cause de *46% des variations des performances scolaires*. La réussite ne dépend donc pas que des compétences et du bien-être mais aussi d'un équilibre psychologique.
+
+Cependant tous les individus ne ressentent pas la même chose, en effet d'après une analyse sur plus de 1100 élèves [^3], il existe deux facteurs majeurs :
+
+ - **Le facteur de niveau** : Le stress est d'autant plus présent dans les *classes à "enjeux"* (3ème et Terminale) car 1/3 des élèves se déclare *"fortement stressé"* par sa situation scolaire notamment par le choix d'orientation.
+ - **Le genre** : les filles annoncent régulièrement un niveau de stress et d'anxiété supérieur à celui des garçons, même si paradoxalement elles ont souvent un meilleur niveau scolairement que ces derniers. Cette différence justifie l'importance de conserver la variable de genre dans notre étude.
+
+## L'anxiété mathématique : Un frein cognitif
+
+Pour l'étude, il est forcément nécessaire de se baser sur une variable **d'anxiété mathématique**. Luttenberger, Wimmer et Paechter [^5] définissent ce concept comme *"un sentiment durable de tension face aux chiffres"*. Ainsi ce phénomène est mental, comme un parasite qui sature la mémoire de travail. Donc face à un problème, l'individu se concentrera plus sur la gestion de sa peur et de son stress diminuant ainsi ses autres capacités mentales. Cela créera donc un *cercle vicieux* diminuant la performance et augmentant l'anxiété mathématique.
+
+## Le sentiment d'appartenance scolaire et l'impact du COVID-19
+
+Finalement, le bien-être individuel est évidemment lié au contexte social et temporel. Une récente étude sur le harcèlement à l'école [^6] montre que 79% de l'effet négatif de ce dernier sur le bien-être passe par la diminution du sentiment d'appartenance à l'école donc le harcèlement est une notion à prendre en compte.
+
+Ce sentiment d'appartenance est extrêmement important dans notre situation car les données collectées par le questionnaire PISA 2022 suivent une situation pandémique exceptionnelle. Or, comme le souligne le rapport de l'OCDE sur ces données [^4] la fermeture des écoles a impacté énormément ce sentiment d'appartenance qui a fortement diminué impactant lien social et habitude d'apprentissage.
+
+De plus, l'impact fut plus important chez les élèves issus de milieux défavorisés, disposant de moins d'accès au matériel informatique, montrant l'importance de prendre en compte le statut socio-économique (ESCS) dans l'analyse.
+
+
+\underline{\textbf{Conclusion de la synthèse} :}
+
 L'ensemble de ces articles converge vers l'idée que l'anxiété agit comme un frein cognitif, que la diminution du sentiment d'appartenance impacte fortement la motivation et finalement que ces notions sont exacerbées par les inégalités sociales.
-\vspace{2cm}
 
 
-\section*{Sélection des données et analyse univariée}
-
-\addcontentsline{toc}{section}{Annexes}
+# Sélection des données et analyse univariée
 
 
-\subsection*{Constitution de la base d'étude}
+## Constitution de la base d'étude
 
 Face à une base de données initiale gigantesque comportant plus de 1000 variables, il fallait réduire la taille afin de pouvoir efficacement travailler à répondre à notre sujet. La sélection des variables s'est opérée en deux étapes:
-\begin{enumerate}
-\item \underline{Exploration large :} Nous avons d'abord effectué une recherche par mots-clés (tels que \textit{anxiety}, \textit{belong}, \textit{bullying}, \textit{feel}) dans le dictionnaire des variables. Cette première approche nous a permis d'extraire une liste brute \textbf{d'une centaine de variables} potentiellement pertinentes (questions sur le ressenti, relations avec les enseignants, climat de classe, etc.).\\
+
+ - \underline{Exploration large :} Nous avons d'abord effectué une recherche par mots-clés (tels que *anxiety*, *belong*, *bullying*, *feel*) dans le dictionnaire des variables. Cette première approche nous a permis d'extraire une liste brute **d'une centaine de variables** potentiellement pertinentes (questions sur le ressenti, relations avec les enseignants, climat de classe, etc.).
 Cette liste comprenait majoritairement des questions unitaires (de type échelle d'attitude, ex : "Je me sens seul à l'école" avec des items allant de "Pas du tout" à "Totalement").
 
-\item \underline{Sélection des variables finales :} Pour garantir la lisibilité de l'analyse univariée et éviter la redondance, nous avons réduit cette sélection aux 7 variables jugées les plus structurantes. Nous avons délibérément privilégié les indices synthétiques construits par l'OCDE (comme {\small ANXMAT} ou {\small BELONG}) au détriment des questions brutes.\\
-Ces indices sont plus \textbf{robustes} car ils agrègent plusieurs réponses en un seul score unique et continu, ce qui lisse les biais de réponse individuels et facilite l'interprétation statistique.
-\end{enumerate}
+ - \underline{Sélection des variables finales :} Pour garantir la lisibilité de l'analyse univariée et éviter la redondance, nous avons réduit cette sélection aux 7 variables jugées les plus structurantes. Nous avons délibérément privilégié les indices synthétiques construits par l'OCDE (comme {\small ANXMAT} ou {\small BELONG}) au détriment des questions brutes.\\
+Ces indices sont plus **robustes** car ils agrègent plusieurs réponses en un seul score unique et continu, ce qui lisse les biais de réponse individuels et facilite l'interprétation statistique.
 
-\subsection*{La variable d'intérêt : La performance en Mathématiques}
 
-Ainsi, comme nous cherchons un lien entre le bien-être et les résultats scolaires, l'une des principales variables sera les \textbf{résultats en mathématiques} (la première valeur plausible, \textit{PV1MATH}), qui permettra de définir la performance de l'élève.
-\\ 
-Cependant il sera aussi possible de s'intéresser aux \textit{résultats scientifiques}, \textit{littéraires} ou \textit{créatifs} pour le futur et d'ainsi voir les variations des analyses en fonction des catégories observées.
+## La variable d'intérêt : La performance en Mathématiques
+
+Ainsi, comme nous cherchons un lien entre le bien-être et les résultats scolaires, l'une des principales variables sera les **résultats en mathématiques** (la première valeur plausible, *PV1MATH*), qui permettra de définir la performance de l'élève.
+
+Cependant il sera aussi possible de s'intéresser aux *résultats scientifiques*, *littéraires* ou *créatifs* pour le futur et d'ainsi voir les variations des analyses en fonction des catégories observées.
 \vspace{1cm}
 
 \begin{minipage}{.6\textwidth}
@@ -240,7 +240,13 @@ Maintenant que nous avons exploré chaque variable individuellement nous pouvons
 
 
 
-[^1] : Tiphaine Gaudonville, \textit{\href{https://shs.hal.science/halshs-02302413/document}{L’impact de la qualité de vie sur les performances scolaires et le développement}}, 2017
+[^1]: Tiphaine Gaudonville, \textit{\href{https://shs.hal.science/halshs-02302413/document}{L'impact de la qualité de vie sur les performances scolaires et le développement}}, 2017
+[^2]: R. Mohamad Idaris, N. Ahmad Shah, M. H. Azman Ong, S. F. Abdullah, \textit{\href{https://doi.org/10.15405/epms.2022.10.23}{Exploring The Impact Of Stressor On Academic Performance Among Higher Education Students}}, European Proceedings of Multidisciplinary Sciences, vol. 3, pp. 225-238, 2022
+[^3]: Sophie Esparbès-Pistre, Gwenaelle Bergonnier-Dupuy, Pascal Cazenave-Tapie, \textit{\href{https://www.erudit.org/en/journals/ef/2015-v43-n2-ef02306/1034487ar/}{Le stress scolaire au collège et au lycée : différences entre filles et garçons}}, 2015
+[^4]: Sabrina Luttenberger, Stefan Wimmer, Martin Paechter, \textit{\href{https://www.tandfonline.com/doi/full/10.2147/PRBM.S141421}{Spotlight on math anxiety}}, 2018
+[^5]: Zhen Xu, Chao Fang, \textit{\href{https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.725542/full}{The Relationship Between School Bullying and Subjective Well-Being: The Mediating Effect of School Belonging}}, 2021
+[^6]: Organisation de coopération et de développement économiques (OCDE), \textit{\href{https://www.oecd.org/content/dam/oecd/fr/publications/reports/2023/12/pisa-2022-results-volume-ii_222a5ef6/1dd8c965-fr.pdf}{Résultats du PISA 2022 (Volume II) : Apprentissage en période de crise et résilience}}, 2023
+
 \newpage
 <!--\section*{Références bibliographiques}
 \begin{thebibliography}{99}
