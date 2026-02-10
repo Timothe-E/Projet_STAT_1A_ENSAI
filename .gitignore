@@ -2,6 +2,12 @@
 .Rhistory
 .Rapp.history
 
+#Data frame
+.csv
+
+#pdf
+.pdf
+
 # Session Data files
 .RData
 .RDataTmp
