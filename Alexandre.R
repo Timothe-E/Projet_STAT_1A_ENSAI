@@ -5,6 +5,7 @@ install.packages("factoextra")
 library(tidyverse)
 library(dplyr)
 library(aws.s3)
+library(missMDA)
 library(FactoMineR)
 library(factoextra)
 BUCKET <- "ayu"
@@ -94,3 +95,46 @@ df_afm <- cbind(df, scores)
 
 # Exemple de régression avec Score_Maths
 lm(Score_Maths ~ Dim.1 + Dim.2 + Sexe + ESCS, data = df_afm)
+
+
+
+
+df_projet <- aws.s3::s3read_using(
+  FUN = readRDS,
+  object = FILE_KEY_3,
+  bucket = BUCKET,
+  opts = list("region" = "")
+)
+
+
+# base_acp<-df_projet[,c("Score_Scientifique","Sentiment_Appartenance","Anxiete_Maths","Exposition_Harcelement","Statut_Social")]
+
+# base_acp<-df_projet[,c("Score_Maths","Sentiment_Appartenance","Anxiete_Maths","Exposition_Harcelement","Statut_Social")]
+
+# base_acp<-df_projet[,c("Score_Lecture","Score_Maths","Score_Scientifique","Sentiment_Appartenance","Anxiete_Maths","Exposition_Harcelement","Statut_Social")]
+
+
+pisav2 <- readRDS(file = "Base_Statv2.rds")
+
+pisa_acp<-pisav2[,c("Score_Lecture","Score_Maths","Score_Scientifique","Sentiment_Appartenance","Anxiete_Maths","Exposition_Harcelement","Statut_Social")]
+
+# Estimate optimal number of dimensions
+nb <- estim_ncpPCA(pisa_acp)
+
+# Imputation based on PCA model
+pisa_acp.imp <- imputePCA(pisa_acp, ncp = nb$ncp)$completeObs
+
+# Now PCA works
+res <- PCA(pisa_acp.imp, scale.unit = TRUE)
+
+# 1. Check dimensions
+fviz_eig(res)
+
+# 2. Individuals map
+fviz_pca_ind(res, col.ind="cos2", repel=TRUE)
+
+# 3. Variables map
+fviz_pca_var(res, col.var="contrib")
+
+# 4. Biplot
+fviz_pca_biplot(res, repel=TRUE)
