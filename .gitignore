@@ -3,11 +3,11 @@
 .Rapp.history
 
 #Data frame
-.csv
-.rds
+*.csv
+*.rds
 
 #pdf
-.pdf
+*.pdf
 
 # Session Data files
 .RData
