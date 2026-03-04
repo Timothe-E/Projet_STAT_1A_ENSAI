@@ -49,6 +49,8 @@ corrplot(mat_corr,
          title = "Corrélations entre Bien-être et Performance",
          mar = c(0,0,2,0))        # Marges pour ne pas couper le titre
 
+
+cor(df_projet$Exposition_Harcelement, df_projet$Score_Maths, use = "complete.obs")
 # LIEN ANXIÉTÉ / PERFORMANCE 
 ggplot(df_projet, aes(x = Anxiete_Maths, y = Score_Maths)) +
   geom_point(alpha = 0.1, color = "steelblue") +
@@ -67,7 +69,17 @@ ggplot(df_projet, aes(x = Genre_Label, y = Anxiete_Maths, fill = Genre_Label)) +
   geom_boxplot(outlier.alpha = 0.2) +
   labs(title = "L'anxiété mathématique selon le genre",
        x = "Sexe (1 / 2)",
-       y = "Niveau d'anxiété") +
+       y = "Niveau d'anxiété",
+       caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, France") +
+  theme_light() +
+  guides(fill = "none")
+
+ggplot(df_projet, aes(x = Genre_Label, y = Score_Maths, fill = Genre_Label)) +
+  geom_boxplot(outlier.alpha = 0.2) +
+  labs(title = "La performance selon le genre",
+       x = "Sexe (1 / 2)",
+       y = "Score en mathématiques",
+caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, France")+
   theme_light() +
   guides(fill = "none")
 
@@ -82,14 +94,15 @@ ggplot(df_projet, aes(x = as.factor(Satisfaction_Vie), y = Score_Maths)) +
 
 # INÉGALITÉS SOCIALES
 df_projet_classes <- df_projet %>%
-  mutate(Classe_Sociale = ntile(Statut_Social, 4))
+  mutate(Classe_Sociale = ntile(Statut_Social, 4)) %>% drop_na(Classe_Sociale)
 
 ggplot(df_projet_classes, aes(x = as.factor(Classe_Sociale), y = Score_Maths, fill = as.factor(Classe_Sociale))) +
   geom_boxplot() +
   scale_x_discrete(labels = c("1" = "Défavorisés", "2" = "Moyens -", "3" = "Moyens +", "4" = "Favorisés")) +
   labs(title = "La réussite en maths dépend-elle du milieu social ?",
        x = "Quartiles de Statut Social (ESCS)",
-       y = "Score en Mathématiques") +
+       y = "Score en Mathématiques",
+      caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, Pays de l'OCDE") +
   theme_minimal() +
   guides(fill = "none")
 
@@ -121,12 +134,11 @@ ggplot(df_projet_anx, aes(x = Label_Anxiete, y = Score_Maths, fill = Label_Anxie
 # Calcul des moyennes 
 aggregate(Score_Maths ~ Label_Anxiete, data = df_projet_anx, mean)
 
-modele <- lm(Score_Maths ~ Anxiete_Maths + Statut_Social + Sexe + Exposition_Harcelement, data = df_projet)
-
-summary(modele)
+modele <- lm(Score_Maths ~ Anxiete_Maths + Statut_Social + Sexe, data = df_projet)
 
 modele2 <- lm(Score_Maths ~ Anxiete_Maths, data = df_projet)
 
+summary(modele)
 summary(modele2)
 confint(modele2)
 
@@ -162,7 +174,8 @@ ggplot(df_detail, aes(x = Classe_Harcelement, y = Score_Maths, fill = Classe_Har
     title = "Impact du niveau de harcèlement sur la note en maths",
     subtitle = "Vérification d'un effet de seuil",
     x = "Niveau d'exposition au harcèlement",
-    y = "Score en Mathématiques"
+    y = "Score en Mathématiques",
+    caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, France"
   ) +
   theme_minimal() +
   theme(legend.position = "none")

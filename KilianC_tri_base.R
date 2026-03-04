@@ -107,7 +107,7 @@ ggplot(df_projet, aes(x = Exposition_Harcelement)) +
     title = "Exposition au harcèlement scolaire",
     subtitle = "La majorité des élèves déclarent une exposition faible (valeurs négatives ou proches de 0)",
     x = "Indice d'exposition (BEINGBULLIED)",
-    y = "Nombre d'élèves",
+    y = "Densité",
     caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, France"
   ) +
   theme_pisa
@@ -132,7 +132,7 @@ ggplot(df_projet, aes(x = Sentiment_Appartenance)) +
   # Textes et Labels
   labs(
     title = "Distribution du Sentiment d'Appartenance à l'école",
-    subtitle = "Indice standardisé (0 = Moyenne OCDE). Une valeur < 0 indique un sentiment d'appartenance plus faible.",
+    subtitle = "Indice standardisé. Une valeur négative indique un sentiment d'appartenance plus faible.",
     x = "Indice d'Appartenance (BELONG)",
     y = "Densité",
     caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, France"
