@@ -8,12 +8,11 @@ df_projet <- pisa %>%
     # --- Identifiant ---
     ID_Eleve = CNTSTUID,
     
-    # --- PVMATH et PVREAD ---
-    PV1MATH, PV2MATH, PV3MATH, PV4MATH, PV5MATH,
-    PV6MATH, PV7MATH, PV8MATH, PV9MATH, PV10MATH,
-    
-    PV1READ, PV2READ, PV3READ, PV4READ, PV5READ,
-    PV6READ, PV7READ, PV8READ, PV9READ, PV10READ,
+    # --- Score scolaire ---
+    starts_with("PV") & ends_with("MATH"),
+    starts_with("PV") & ends_with("READ"),
+    starts_with("PV") & ends_with("SCIE"),
+    starts_with("PV") & ends_with("CREAT"),
     
     # --- Bien-être ---
     Satisfaction_Vie        = ST016Q01NA,
@@ -27,12 +26,14 @@ df_projet <- pisa %>%
   ) %>%
   mutate(
     # Moyenne des 10 valeurs plausibles — ligne par ligne avec rowMeans()
-    PVMATH = rowMeans(across(PV1MATH:PV10MATH), na.rm = TRUE),
-    PVREAD = rowMeans(across(PV1READ:PV10READ), na.rm = TRUE)
+    Score_Maths    = rowMeans(across(PV1MATH:PV10MATH),   na.rm = TRUE),
+    Score_Lecture  = rowMeans(across(PV1READ:PV10READ),   na.rm = TRUE),
+    Score_Sciences = rowMeans(across(PV1SCIE:PV10SCIE),   na.rm = TRUE),
+    Score_Creat    = rowMeans(across(PV1CREAT:PV10CREAT), na.rm = TRUE),
+    # Conversion du Sexe en "Facteur" (catégorie) pour qu'il soit propre sur les graphes
+    Sexe = factor(Sexe, labels = c("Fille", "Garçon"))
   ) %>%
   # Supprimer les colonnes PV brutes devenues inutiles
-  select(-c(PV1MATH:PV10MATH, PV1READ:PV10READ)) %>%
-  # Conversion du Sexe en "Facteur" (catégorie) pour qu'il soit propre sur les graphes
-  mutate(Sexe = factor(Sexe, labels = c("Fille", "Garçon"))) 
+  select(-c(PV1MATH:PV10MATH, PV1READ:PV10READ))
 
 saveRDS(df_projet, file="base_monde_V1.rds")
