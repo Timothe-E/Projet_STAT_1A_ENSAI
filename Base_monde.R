@@ -19,6 +19,7 @@ df_projet <- pisa %>%
     Sentiment_Appartenance  = BELONG,
     Anxiete_Maths           = ANXMAT,
     Exposition_Harcelement  = BULLIED,
+    Score_Crea = CREASH,
     
     # --- Variables de contrôle ---
     Sexe          = ST004D01T,
