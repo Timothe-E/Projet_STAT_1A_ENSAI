@@ -33,10 +33,18 @@ df_clustering_clean <- na.omit(df_clustering) %>%
 res_acm <- MCA(df_clustering_clean, quanti.sup = c(19, 20), graph = FALSE)
 
 # 4. Le HCPC (Classification)
-res_hcpc <- HCPC(res_acm, nb.clust = -1, graph = FALSE)
+res_hcpc <- HCPC(res_acm, nb.clust = 3, graph = FALSE)
 
 # (Optionnel) Voir le pourcentage de variance expliquée par les axes
 fviz_screeplot(res_acm, addlabels = TRUE, ylim = c(0, 20))
+
+# Remplace "res_hcpc" par le nom exact de la variable qui contient ton clustering
+print("--- ANOVA : Scores en maths selon les 3 profils psychologiques ---")
+anova_clusters <- aov(PV1MATH ~ clust, data = res_hcpc$data.clust)
+summary(anova_clusters)
+
+print("--- Différences exactes de points entre les 3 profils (Tukey) ---")
+TukeyHSD(anova_clusters)
 
 # --- 3. La Classification (HCPC) ---
 res_hcpc <- HCPC(res_acm, nb.clust = -1, graph = FALSE)

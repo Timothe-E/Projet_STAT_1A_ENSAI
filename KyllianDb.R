@@ -62,6 +62,10 @@ ggplot(df_projet, aes(x = Anxiete_Maths)) +
   ) +
   theme_pisa
 
+# Test de corrélation de Pearson entre l'anxiété et les notes
+print("--- Test de Pearson : Anxiété et Maths ---")
+cor.test(df_projet$Anxiete_Maths, df_projet$Score_Maths, use = "complete.obs")
+
 #Figure 2 - Satisfaction de Vie
 
 ggplot(df_projet, aes(x = factor(Satisfaction_Vie, exclude = NULL))) +
@@ -86,6 +90,17 @@ ggplot(df_projet, aes(x = as.factor(Satisfaction_Vie), y = Score_Maths)) +
        y = "Score en Mathématiques",
        caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, Pays de l'OCDE") +
   theme_minimal()
+
+# 1. Base propre pour la satisfaction de vie
+df_satisfaction <- df_projet %>%
+  drop_na(Satisfaction_Vie, Score_Maths) %>%
+  mutate(Satisfaction_Groupe = as.factor(Satisfaction_Vie))
+
+# 2. Le test de l'ANOVA
+anova_satisfaction <- aov(Score_Maths ~ Satisfaction_Groupe, data = df_satisfaction)
+
+# 3. Affichage du résultat
+summary(anova_satisfaction)
 
 #Figure 4 - Distribution du sentiment d'appartenance
 
@@ -122,11 +137,31 @@ ggplot(df_projet, aes(x = Exposition_Harcelement)) +
 
 df_detail <- df_projet %>%
   mutate(Classe_Harcelement = case_when(
-    Exposition_Harcelement < 0 ~ "1. Pas/Peu Harcelé",
-    Exposition_Harcelement >= 0 & Exposition_Harcelement < 2 ~ "2. Harcèlement Moyen",
+    Exposition_Harcelement < -1 ~ "1. Pas/Peu Harcelé",
+    Exposition_Harcelement >= -1 & Exposition_Harcelement < 2 ~ "2. Harcèlement Moyen",
     Exposition_Harcelement >= 2 ~ "3. Fortement Harcelé"
   )) %>%
   drop_na(Classe_Harcelement)
+
+# 1. Création de la base propre pour le harcèlement (en enlevant les NA)
+df_harcelement <- df_projet %>%
+  mutate(Classe_Harcelement = case_when(
+    Exposition_Harcelement < -1 ~ "1. Pas/Peu Harcelé",
+    Exposition_Harcelement >= -1 & Exposition_Harcelement < 2 ~ "2. Harcèlement Moyen",
+    Exposition_Harcelement >= 2 ~ "3. Fortement Harcelé"
+  )) %>%
+  drop_na(Classe_Harcelement, Score_Maths)
+
+# 2. Le test de l'ANOVA
+anova_harc <- aov(Score_Maths ~ Classe_Harcelement, data = df_harcelement)
+
+# 3. Afficher le résultat global
+print("--- Résultat de l'ANOVA Globale ---")
+summary(anova_harc)
+
+# 4. Le test de Tukey (Le plus important pour ton effet de seuil !)
+print("--- Différences détaillées entre chaque groupe (Test de Tukey) ---")
+TukeyHSD(anova_harc)
 
 # Tableau des moyennes par groupe
 print("--- Moyenne des notes selon le niveau de harcèlement ---")
@@ -201,6 +236,14 @@ ggplot(df_projet_classes, aes(x = as.factor(Classe_Sociale), y = Score_Maths, fi
        caption = "Source : Enquête PISA 2022 - Champ : Élèves de 15 ans, Pays de l'OCDE") +
   theme_minimal() +
   guides(fill = "none")
+
+# Test de corrélation entre Milieu social (ESCS) et Anxiété
+print("--- Corrélation ESCS et Anxiété ---")
+cor.test(df_projet$Statut_Social, df_projet$Anxiete_Maths, use = "complete.obs")
+
+# (Optionnel) ANOVA : Le niveau de harcèlement dépend-il du milieu social ?
+print("--- Milieu social selon le niveau de harcèlement ---")
+summary(aov(Statut_Social ~ Classe_Harcelement, data = df_harcelement))
 
 #Figure 10 - Anxiété mathématiques selon le genre
 df_projet$Genre_Label <- as.factor(df_projet$Sexe) 
