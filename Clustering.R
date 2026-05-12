@@ -32,6 +32,12 @@ df_clustering_clean <- na.omit(df_clustering) %>%
 # Attention aux index : avec 18 variables actives, PV1MATH est la colonne 19 et ESCS la 20.
 res_acm <- MCA(df_clustering_clean, quanti.sup = c(19, 20), graph = FALSE)
 
+fviz_mca_var(res_acm,
+             col.var       = "contrib", # Dégradé selon la contribution aux axes
+             gradient.cols = c("#B0BEC5", "#F9A825", "#E53935"), 
+             repel         = TRUE,      # Évite que les textes se chevauchent
+             title         = "Graphique des variables – ACM")
+
 # 4. Le HCPC (Classification)
 res_hcpc <- HCPC(res_acm, nb.clust = 3, graph = FALSE)
 

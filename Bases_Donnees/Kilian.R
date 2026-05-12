@@ -12,6 +12,8 @@ pisa <- aws.s3::s3read_using(
   bucket = BUCKET,
   opts = list("region" = "")
 )
+saveRDS(pisa, file="pisa.rds")
+
 
 df_projet <- pisa %>% 
   select(
