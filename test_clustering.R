@@ -24,7 +24,7 @@ df_acp <- pisa %>%
     
     Gestion_Stress       = STRESAGR,     
     Securite     = FEELSAFE,     
-    Satis_Vie    = LIFESAT, 
+    Satisfaction_Vie    = LIFESAT, 
     
     Score_Crea = CREATSCH,     # Score créativité
     
@@ -63,6 +63,48 @@ res_acp <- PCA(df_acp_reduit,
 # Choix du nombre d'axes à retenir (critère de Kaiser : valeurs propres > 1)
 fviz_screeplot(res_acp, addlabels = TRUE, ylim = c(0, 50))
 
+# 1. Extraction directe et robuste depuis l'objet FactoMineR
+# La colonne 2 de res_acp$eig contient les pourcentages de variance
+pourcentages <- res_acp$eig[, 2]
+
+# On limite aux 10 premières dimensions (comme sur ton graphique d'origine)
+nb_dim <- min(10, length(pourcentages))
+
+eig.data <- data.frame(
+  Dimension = factor(1:nb_dim),
+  VariancePercent = pourcentages[1:nb_dim]
+)
+
+# 2. Couleurs
+nouvelles_couleurs <- c(
+  "Barre" = "#4C72B0",     # Bleu académique
+  "Ligne_Seuil" = "gray70" # Gris clair
+)
+
+# 3. Création du graphique
+ggplot(eig.data, aes(x = Dimension, y = VariancePercent, group = 1)) +
+  geom_bar(stat = "identity", fill = nouvelles_couleurs["Barre"], alpha = 0.8) +
+  geom_line(color = "black", linewidth = 1) +
+  geom_point(color = "black", size = 3) +
+  # Étiquettes de pourcentage (arrondies à 1 décimale)
+  geom_text(aes(label = paste0(round(VariancePercent, 1), "%")), 
+            vjust = -1.5, size = 3.5, color = "black") + 
+  # Ligne de seuil horizontale optionnelle (ex: à 10%)
+  geom_hline(yintercept = 10, linetype = "dashed", color = nouvelles_couleurs["Ligne_Seuil"]) +
+  scale_y_continuous(limits = c(0, 50)) +
+  labs(
+    title = NULL, # Titre géré dans le LaTeX
+    subtitle = "Note de lecture : La ligne relie les pourcentages de variance expliqués par chaque axe factoriel.\nUn point d'inflexion (le 'coude') est visible après la deuxième dimension.",
+    x = "Dimensions",
+    y = "Pourcentage de variance expliquée",
+    caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.subtitle = element_text(size = 10, face = "italic", color = "gray30", margin = margin(b = 10)),
+    plot.caption = element_text(size = 9, color = "gray50", hjust = 1)
+  )
+
 # ── 3. GRAPHIQUE FINAL ───────────────────────────────────
 # Couche 1 : Les variables actives avec tes nouveaux noms, le dégradé et le texte
 graph_base <- fviz_pca_var(res_acp,
@@ -80,6 +122,62 @@ graph_final <- fviz_add(graph_base,
                         color    = "blue", 
                         linetype = "dashed")
 
+print(graph_final)
+
+
+# 1. Graphique de base
+graph_base <- fviz_pca_var(
+  res_acp,
+  col.var       = "contrib",
+  gradient.cols = c("#4DBBD5", "#FFC107", "#E64A19"),
+  invisible     = "quanti.sup", 
+  repel         = TRUE,         
+  alpha.var     = 0.9,
+  labelsize     = 3.5,          
+  title         = ""            
+)
+
+# 2. Variables illustratives
+graph_final <- fviz_add(
+  graph_base, 
+  res_acp$quanti.sup$coord, 
+  geom      = c("arrow", "text"), 
+  color     = "#2C3E50",          
+  linetype  = "dashed",
+  repel     = TRUE,
+  labelsize = 3.5                 
+)
+
+# 3. Habillage et marges
+graph_final <- graph_final +
+  # On élargit encore plus le repère (de -1.3 à 1.3) pour que le texte ait de la place
+  coord_fixed(xlim = c(-1.3, 1.3), ylim = c(-1.3, 1.3), clip = "off") +
+  labs(
+    title = NULL,
+    # On réduit width à 60 pour forcer le retour à la ligne plus tôt
+    subtitle = str_wrap("Note de lecture : La couleur indique la contribution des variables actives aux axes factoriels. Les flèches en pointillés représentent les variables illustratives (projetées a posteriori).", width = 60),
+    caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022",
+    color = "Contrib."
+  ) +
+  theme_minimal(base_size = 11) + 
+  theme(
+    plot.subtitle = element_text(size = 9, face = "italic", color = "gray30", margin = margin(b = 10)),
+    plot.caption  = element_text(size = 8, color = "gray50", hjust = 1)
+  )
+
+# --- LA SOLUTION MIRACLE ---
+# Ne fais plus "Export" à la main ! 
+# Laisse R sauvegarder directement le fichier dans ton dossier de travail avec ces dimensions optimales :
+ggsave(
+  filename = "Cercle_ACP_Parfait.png", 
+  plot = graph_final, 
+  width = 8,        # Largeur de l'image (en pouces)
+  height = 7,       # Hauteur de l'image
+  dpi = 300,        # Haute résolution pour ton rapport LaTeX
+  bg = "white"      # Fond blanc garanti
+)
+
+# Affiche quand même dans RStudio pour voir, mais base-toi sur le fichier créé
 print(graph_final)
 
 # ── 3. HCPC ──────────────────────────────────────────────────────────────────
@@ -104,6 +202,68 @@ fviz_cluster(res_hcpc,
              palette    = "jco",
              ggtheme    = theme_minimal(),
              main       = "Projection des profils d'élèves (ACP + HCPC)")
+
+# 1. Tes labels et couleurs (inchangés)
+noms_profils <- c("La double vulnérabilité", "Les performeuses anxieuses", 
+                  "Les épanouis créatifs", "Les performeurs sereins")
+couleurs_profils <- c("#4C72B0", "#DD8452", "#C44E52", "#55A868")
+
+# 2. Génération du graphique
+graph_proj <- fviz_cluster(
+  res_hcpc, 
+  geom = "point",              
+  pointsize = 0.5,             
+  alpha = 0.6,                 
+  palette = couleurs_profils,  
+  ggtheme = theme_minimal(base_size = 11),
+  main = ""                    
+) +
+  labs(
+    title = NULL,
+    subtitle = "Note de lecture : Chaque point représente un élève, projeté sur les deux premières dimensions de l'ACP.\nLes zones colorées délimitent l'espace occupé par chaque profil.",
+    caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022",
+    fill = "Profil",   
+    color = "Profil",
+    shape = "Profil"
+  ) +
+  theme(
+    plot.subtitle = element_text(size = 9, face = "italic", color = "gray30", margin = margin(b = 10)),
+    plot.caption  = element_text(size = 8, color = "gray50", hjust = 1),
+    legend.position = "bottom" 
+  ) +
+  scale_fill_manual(values = couleurs_profils, labels = noms_profils) +
+  scale_color_manual(values = couleurs_profils, labels = noms_profils) +
+  scale_shape_discrete(labels = noms_profils) +
+  # --- LA SOLUTION EST ICI ---
+  # On force la légende à s'étaler sur 2 lignes pour que rien ne soit coupé
+  guides(
+    fill  = guide_legend(nrow = 2, byrow = TRUE),
+    color = guide_legend(nrow = 2, byrow = TRUE),
+    shape = guide_legend(nrow = 2, byrow = TRUE)
+  )
+
+# 3. Exportation avec ggsave
+ggsave("projection_clusters_acp.png", plot = graph_proj, width = 8, height = 6.5, dpi = 300, bg = "white")
+
+print(graph_proj)
+
+# 1. On extrait l'arbre hiérarchique brut de ton objet HCPC
+arbre <- res_hcpc$call$t$tree
+
+# 2. On trace l'arbre instantanément avec la fonction de base (labels = FALSE enlève le bloc noir)
+plot(
+  arbre, 
+  labels = FALSE,      # Supprime les numéros d'élèves (sauve la lisibilité et le temps de calcul)
+  hang = -1,           # Aligne proprement les branches vers le bas
+  main = "",           # Supprime le titre (géré dans LaTeX)
+  sub = "",            # Supprime le sous-titre
+  xlab = "",           # Supprime l'étiquette de l'axe X
+  ylab = "Inertie (Hauteur de fusion)" # Garde juste l'axe Y
+)
+
+# 3. On ajoute instantanément les rectangles de couleurs par-dessus
+couleurs_dendro <- c("#4C72B0", "#DD8452", "#C44E52", "#55A868")
+rect.hclust(arbre, k = 4, border = couleurs_dendro)
 
 library(dplyr)
 library(ggplot2)
@@ -289,6 +449,26 @@ ggplot(df_long, aes(x = clust, y = valeur, fill = clust)) +
         axis.text.x = element_text(size = 7),
         strip.text  = element_text(face = "bold"))
 
+ggplot(df_clust, aes(x = clust, y = Score_Maths, fill = clust)) +
+  geom_boxplot(alpha = 0.7, outlier.size = 0.3, outlier.alpha = 0.3) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 3, color = "white") +
+  scale_fill_manual(values = couleurs_profils, guide = "none") +
+  # Cette ligne permet de renvoyer à la ligne les noms de profils trop longs
+  scale_x_discrete(labels = function(x) str_wrap(x, width = 18)) + 
+  labs(
+    title = NULL, # Le titre sera à insérer via LaTeX/Quarto
+    subtitle = "Note de lecture : La ligne centrale de la boîte indique la médiane, le losange blanc\nreprésente la moyenne du groupe.",
+    x = NULL, 
+    y = "Score PISA moyen en mathématiques",
+    caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    # Mise en forme pour la note de lecture et la source
+    plot.subtitle = element_text(size = 10, face = "italic", color = "gray30", margin = margin(b = 10)),
+    plot.caption = element_text(size = 9, color = "gray50", hjust = 1)
+  )
+
 # ── 3c. Profils parallèles normalisés (figure de synthèse pour la soutenance) 
 normaliser <- function(x) (x - min(x, na.rm = TRUE)) / 
   (max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
@@ -319,6 +499,41 @@ ggplot(moyennes_norm, aes(x = dimension, y = score_norm,
         plot.subtitle   = element_text(color = "grey40"),
         legend.position = "bottom")
 
+# 1. Définition d'une nouvelle palette de couleurs plus professionnelle
+# (Assure-toi que les noms à gauche correspondent exactement aux niveaux de ta variable 'clust'. 
+# Si ton tableau utilise "Profil 1", "Profil 2", etc., remplace les noms ici).
+nouvelles_couleurs <- c(
+  "La double vulnérabilité" = "#4C72B0",     # Bleu sourd
+  "Les performeuses anxieuses" = "#DD8452",  # Orange doux
+  "Les épanouis créatifs" = "#C44E52",       # Rouge brique
+  "Les performeurs sereins" = "#55A868"      # Vert sauge
+)
+
+# 2. Création du graphique
+ggplot(moyennes_norm, aes(x = dimension, y = score_norm, color = clust, group = clust)) +
+  geom_line(linewidth = 1.2, alpha = 0.85) +
+  geom_point(size = 3.5) +
+  scale_color_manual(values = nouvelles_couleurs, name = NULL) + # name = NULL enlève le titre "Profil" de la légende
+  # Coupe les noms des dimensions sur l'axe X pour qu'ils prennent moins de place en largeur
+  scale_x_discrete(labels = function(x) str_wrap(x, width = 12)) +
+  scale_y_continuous(labels = percent_format(), limits = c(0, 1)) +
+  labs(
+    title = NULL, # Le titre principal ira dans ton LaTeX/Quarto
+    subtitle = "Note de lecture : 0 % correspond au minimum observé dans l'échantillon, 100 % au maximum.\nCe graphique compare l'intensité des dimensions de bien-être entre les profils.",
+    x = NULL, 
+    y = "Score normalisé",
+    caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.subtitle = element_text(size = 10, face = "italic", color = "gray30", margin = margin(b = 12)),
+    plot.caption = element_text(size = 9, color = "gray50", hjust = 1),
+    legend.position = "bottom",
+    legend.text = element_text(size = 10)
+  ) +
+  # Force la légende à s'étaler sur 2 lignes pour éviter que les longs noms ne sortent du cadre
+  guides(color = guide_legend(nrow = 2, byrow = TRUE))
+
 # ── 3d. Répartition du genre par cluster (barres empilées) ───────────────────
 df_genre_prop <- df_clust %>%
   filter(!is.na(Genre_label)) %>%
@@ -337,6 +552,34 @@ ggplot(df_genre_prop, aes(x = clust, y = pct, fill = Genre_label)) +
   theme_minimal(base_size = 12) +
   theme(plot.title = element_text(face = "bold"))
 
+ggplot(df_genre_prop, aes(x = clust, y = pct, fill = Genre_label)) +
+  geom_col(alpha = 0.85) +
+  scale_fill_manual(
+    values = c("Fille" = "#E8A0BF", "Garçon" = "#7EC8E3"),
+    name = "Genre"
+    ggplot(df_genre_prop, aes(x = clust, y = pct, fill = Genre_label)) +
+      geom_col(alpha = 0.85) +
+      scale_fill_manual(
+        values = c("Fille" = "#E8A0BF", "Garçon" = "#7EC8E3"),
+        name = "Genre"
+      ) +
+      scale_x_discrete(labels = function(x) str_wrap(x, width = 18)) +
+      scale_y_continuous(labels = percent_format()) +
+      labs(
+        title = NULL, 
+        # On ajoute un \n pour forcer le retour à la ligne proprement
+        subtitle = "Note de lecture : Le graphique représente la proportion de filles\net de garçons à l'intérieur de chaque profil.",
+        x = NULL, 
+        y = "Proportion",
+        caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022"
+      ) +
+      theme_minimal(base_size = 12) +
+      theme(
+        plot.subtitle = element_text(size = 10, face = "italic", color = "gray30", margin = margin(b = 10)),
+        plot.caption = element_text(size = 9, color = "gray50", hjust = 1)
+      )
+    
+    
 # ── 3e. Statut social par cluster ────────────────────────────────────────────
 ggplot(df_clust, aes(x = clust, y = Statut_Social, fill = clust)) +
   geom_boxplot(alpha = 0.7, outlier.size = 0.3, outlier.alpha = 0.3) +
@@ -349,3 +592,25 @@ ggplot(df_clust, aes(x = clust, y = Statut_Social, fill = clust)) +
   theme_minimal(base_size = 12) +
   theme(plot.title = element_text(face = "bold"))
 
+
+library(stringr) 
+
+ggplot(df_clust, aes(x = clust, y = Statut_Social, fill = clust)) +
+  geom_boxplot(alpha = 0.7, outlier.size = 0.3, outlier.alpha = 0.3) +
+  stat_summary(fun = mean, geom = "point", shape = 18, size = 3, color = "white") +
+  scale_fill_manual(values = couleurs_profils, guide = "none") +
+  # Cette ligne permet de renvoyer à la ligne les noms de profils trop longs pour la lisibilité
+  scale_x_discrete(labels = function(x) str_wrap(x, width = 18)) + 
+  labs(
+    title = NULL, # On enlève le titre, tu le mettras dans ton rapport LaTeX/Quarto
+    subtitle = "Note de lecture : La ligne centrale indique la médiane, le losange blanc représente la moyenne.\nUne valeur de 0 correspond au niveau socio-économique moyen de l'OCDE.",
+    x = NULL, 
+    y = "Indice ESCS",
+    caption = "Champ : Élèves de 15 ans, Pays de l'OCDE\nSource : Enquête PISA 2022"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    # Mise en forme pour bien distinguer la note de lecture et la source
+    plot.subtitle = element_text(size = 10, face = "italic", color = "gray30", margin = margin(b = 10)),
+    plot.caption = element_text(size = 9, color = "gray50", hjust = 1)
+  )
